@@ -292,7 +292,7 @@ def more_work():
     im, d = page()
     header(d, "MORE WORK", "POSTERS & ALBUM ART")
     items = [("ov3.webp", "THE LIVE ALBUM EXPERIENCE", "EVENT POSTER — LIL MAINA"), ("ov4.webp", "SPICY SUNDAYS", "EVENT POSTER"),
-             ("ov6.webp", "TO THE WORLD", "POSTER — BLACK BASKET"), ("ov7.webp", "KINSIONA", "ALBUM ART — BIRRRR"),
+             ("ov6.webp", "TO THE WORLD", "POSTER — BLACK BASKET"), ("ov7.webp", "KINSIONA", "ALBUM ART — BIRRR"),
              ("ov8.webp", "PROXY", "ALBUM ART — CTRL"), ("ov9.webp", "CTRL", "ALBUM ART — CTRL")]
     cw, ih = (W - 2 * M - 2 * 60) // 3, 330
     for i, (img, name, sub) in enumerate(items):

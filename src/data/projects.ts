@@ -274,7 +274,7 @@ export const projects: ProjectItem[] = [
     section: "event",
   },
   { id: 6, slug: "black-basket", title: "POSTER DESIGN", name: "TO THE WORLD", client: "BLACK BASKET", image: "/ov6.webp", year: "2026" },
-  { id: 7, slug: "kinsiona", title: "ALBUM ART", name: "KINSIONA", client: "BIRRRR", image: "/ov7.webp", section: "album", year: "2026" },
+  { id: 7, slug: "kinsiona", title: "ALBUM ART", name: "KINSIONA", client: "BIRRR", image: "/ov7.webp", section: "album", year: "2026" },
   { id: 8, slug: "proxy", title: "ALBUM ART", name: "PROXY", client: "CTRL", image: "/ov8.webp", section: "album", year: "2026" },
   { id: 9, slug: "ctrl", title: "ALBUM ART", name: "CTRL", client: "CTRL", image: "/ov9.webp", section: "album", year: "2026" },
   { id: 1, slug: "dont-run", title: "POSTER DESIGN", name: "DON'T RUN FROM YOUR PROBLEMS", client: "OPIUM VISUALS", image: "/ov1.webp", year: "2026" },
