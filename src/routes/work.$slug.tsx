@@ -29,10 +29,10 @@ export const Route = createFileRoute("/work/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         ...(project?.caseStudy
           ? [
-              { property: "og:image", content: `https://opiumvisuals.site/og/${project.slug}.jpg` },
+              { property: "og:image", content: `https://opium-visuals-v2.vercel.app/og/${project.slug}.jpg` },
               { property: "og:image:width", content: "1200" },
               { property: "og:image:height", content: "630" },
-              { name: "twitter:image", content: `https://opiumvisuals.site/og/${project.slug}.jpg` },
+              { name: "twitter:image", content: `https://opium-visuals-v2.vercel.app/og/${project.slug}.jpg` },
             ]
           : []),
       ],

@@ -18,7 +18,7 @@ OUT = PUB / "opiumvisuals-portfolio.pdf"
 FONT_DIR = Path(os.environ.get("INTER_DIR", "/usr/share/fonts/opentype/inter"))
 PINK, BLACK, WHITE = (255, 0, 127), (10, 10, 10), (253, 250, 241)
 W, H, M = 1920, 1080, 90
-EMAIL, SITE, IG = "yuarfrank@gmail.com", "opiumvisuals.site", "instagram.com/opiumvisuals"
+EMAIL, SITE, IG = "yuarfrank@gmail.com", "opium-visuals-v2.vercel.app", "instagram.com/opiumvisuals"
 NAME, ROLE = "YUAR AYUL KUROSAKI", "BRAND & VISUAL IDENTITY DESIGNER"
 
 
@@ -252,7 +252,7 @@ def story_page(c):
 def showcase_page(c):
     im, d = page(BLACK)
     d.text((M, 50), f"{c['name']} — FROM THE SHOWCASE DECK", font=font(22), fill=PINK)
-    note = "FULL DECK AT OPIUMVISUALS.SITE"
+    note = "FULL DECK AT OPIUM-VISUALS-V2.VERCEL.APP"
     d.text((W - M - d.textlength(note, font=font(22)), 50), note, font=font(22), fill=PINK)
     d.line([(M, 92), (W - M, 92)], fill=PINK, width=3)
     gap, top = 40, 130
