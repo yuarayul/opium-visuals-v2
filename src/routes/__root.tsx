@@ -14,21 +14,16 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+    <div className="flex min-h-screen flex-col items-start justify-end gap-8 bg-brutalist-pink p-6 text-off-white md:p-12">
+      <p className="text-sm font-black text-ink-black">404 — PAGE NOT FOUND</p>
+      <h1 className="max-w-5xl text-6xl font-black leading-[0.85] sm:text-8xl md:text-9xl">THIS PAGE HAS LEFT THE PARTY.</h1>
+      <div className="flex flex-wrap gap-3">
+        <Link to="/" className="border-2 border-ink-black bg-ink-black px-6 py-4 text-sm font-black text-brutalist-pink transition-colors hover:bg-off-white hover:text-ink-black">
+          BACK TO THE WORK
+        </Link>
+        <Link to="/contact" className="border-2 border-ink-black px-6 py-4 text-sm font-black transition-colors hover:bg-ink-black hover:text-brutalist-pink">
+          CONTACT
+        </Link>
       </div>
     </div>
   );
@@ -81,7 +76,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "0piumvisuals" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { property: "og:site_name", content: "0piumvisuals" },
+      { property: "og:image", content: "https://opiumvisuals.site/og/home.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "https://opiumvisuals.site/og/home.jpg" },
+      { name: "theme-color", content: "#ff007f" },
     ],
     links: [
       {

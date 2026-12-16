@@ -82,3 +82,15 @@
   .project-reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Unfinished copy: see src/data/profile.ts and src/data/projects.ts */
+.placeholder-text {
+  outline: 2px dashed var(--ink-black);
+  outline-offset: 2px;
+  background: var(--off-white);
+  color: var(--ink-black);
+  padding: 0 0.25em;
+}
+
+.case-card-image img { transition: transform 900ms ease; }
+.case-card:hover .case-card-image img { transform: scale(1.04); }
