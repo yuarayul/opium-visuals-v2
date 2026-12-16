@@ -184,7 +184,7 @@ AVAILABILITY = (
     "and US East Coast mornings."
 )
 EDUCATION = [
-    ("BBIT, BUSINESS INFORMATION TECHNOLOGY", "Co-operative University of Kenya, School of Computing & Mathematics", "2023 – 2026"),
+    ("BACHELOR OF BUSINESS INFORMATION TECHNOLOGY (BBIT)", "Daystar University", "2023 – 2026"),
     ("DBIT, BUSINESS INFORMATION TECHNOLOGY", "Jomo Kenyatta University of Agriculture and Technology (JKUAT), School of Computing & Mathematics", "2021 – 2022"),
     ("HIGH SCHOOL", "Laiser Hill Academy, Nairobi", "2017 – 2020"),
 ]
