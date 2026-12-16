@@ -13,7 +13,7 @@ import { sections, type SectionKey } from "@/data/sections";
 
 const SITE_TITLE = "0piumvisuals — Brand, Event & Album Identity Design";
 const SITE_DESCRIPTION =
-  "Brand, event and album identities by Nairobi-based designer Yuar Francis Ayul and studio 0piumvisuals. Open to remote roles and new projects.";
+  "Brand, event and album identities by Nairobi-based designer Yuar Ayul Kurosaki and studio 0piumvisuals. Open to remote roles and new projects.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

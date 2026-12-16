@@ -43,7 +43,7 @@ function AboutPage() {
           <div className="p-6 md:p-12">
             <p className="max-w-4xl text-3xl font-black leading-tight sm:text-5xl">0PIUMVISUALS BUILDS BOLD, CULTURE-LED VISUAL WORLDS FOR MUSIC, EVENTS, BRANDS, AND CLOTHING.</p>
             <p className="mt-10 max-w-2xl text-base font-bold leading-relaxed sm:text-lg">The work moves between strategy and instinct: finding the attitude of a project, then translating it into clear, memorable design. Every direction is built to feel specific to the people, sound, and scene behind it.</p>
-            <p className="mt-6 max-w-2xl text-base font-bold leading-relaxed sm:text-lg">0piumvisuals is a studio of three designers working across graphic and motion, founded by designer Yuar Francis Ayul. We work with clients in Nairobi and abroad, remotely.</p>
+            <p className="mt-6 max-w-2xl text-base font-bold leading-relaxed sm:text-lg">0piumvisuals is a studio of three designers working across graphic and motion, founded by designer Yuar Ayul Kurosaki. We work with clients in Nairobi and abroad, remotely.</p>
             <Link to="/resume" className="contact-link mt-8 inline-block text-sm font-black">YUAR&apos;S RESUME →</Link>
           </div>
         </section>

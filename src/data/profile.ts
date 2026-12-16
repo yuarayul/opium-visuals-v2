@@ -12,7 +12,7 @@ export function isPlaceholder(value: string) {
 }
 
 export const profile = {
-  name: "YUAR FRANCIS AYUL",
+  name: "YUAR AYUL KUROSAKI",
   studio: "OPIUM VISUALS",
   role: "BRAND & VISUAL IDENTITY DESIGNER",
   location: "NAIROBI, KENYA",

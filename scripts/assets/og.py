@@ -72,7 +72,7 @@ def card(slug, label, title, image, footer="OPIUM VISUALS®"):
 
 def main():
     card("home", "BRAND • EVENT • ALBUM IDENTITY", "IDENTITIES FOR MUSIC, EVENTS & BRANDS", "ov2.webp")
-    card("resume", "RESUME • OPEN TO REMOTE ROLES", "YUAR FRANCIS AYUL — IDENTITY DESIGNER", "brandidentity1.webp")
+    card("resume", "IDENTITY DESIGNER • OPEN TO REMOTE ROLES", "YUAR AYUL KUROSAKI", "brandidentity1.webp")
     card("kaaskazini", "BRAND IDENTITY • CASE STUDY", "KAASKAZINI", "brandidentity1.webp")
     card("nuru-soul-tie", "EVENT IDENTITY • CASE STUDY", "NURU: SOUL-TIE", "eventidentity2.webp")
     card("chrch", "ALBUM IDENTITY • CASE STUDY", "CHRCH", "albumdirection1.webp")

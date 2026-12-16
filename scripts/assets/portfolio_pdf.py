@@ -19,7 +19,7 @@ FONT_DIR = Path(os.environ.get("INTER_DIR", "/usr/share/fonts/opentype/inter"))
 PINK, BLACK, WHITE = (255, 0, 127), (10, 10, 10), (253, 250, 241)
 W, H, M = 1920, 1080, 90
 EMAIL, SITE, IG = "yuarfrank@gmail.com", "opiumvisuals.site", "instagram.com/opiumvisuals"
-NAME, ROLE = "YUAR FRANCIS AYUL", "BRAND & VISUAL IDENTITY DESIGNER"
+NAME, ROLE = "YUAR AYUL KUROSAKI", "BRAND & VISUAL IDENTITY DESIGNER"
 
 
 def font(size, weight="Black"):
@@ -116,7 +116,7 @@ def cover():
     d.text((M, 120), "PORTFOLIO 2026", font=font(30), fill=BLACK)
     place(im, "ov2.webp", (1150, 70, W - M, H - 70))
     y = 330
-    for line in ["YUAR", "FRANCIS", "AYUL"]:
+    for line in ["YUAR", "AYUL", "KUROSAKI"]:
         d.text((M - 8, y), line, font=font(170), fill=WHITE)
         y += 158
     d.text((M, y + 30), ROLE, font=font(40), fill=BLACK)
@@ -134,7 +134,7 @@ def about():
     im, d = page()
     header(d, "ABOUT", NAME)
     d.text((M, 150), "HELLO.", font=font(110), fill=WHITE)
-    intro = ("I'm Yuar Francis Ayul, a brand and visual identity designer based in Nairobi. Four years in graphic "
+    intro = ("I'm Yuar Ayul Kurosaki, a brand and visual identity designer based in Nairobi. Four years in graphic "
              "design, the last two focused on identity, for clients in Kenya and the UK. Opium Visuals is my studio, "
              "and I'm open to mid–senior remote roles in brand, visual and identity design.")
     y = para(d, (M, 300), intro, font(34, "Bold"), 760, lh=1.35)
@@ -267,7 +267,7 @@ def main():
 
     pw, ph = W * 0.75, H * 0.75
     c = canvas.Canvas(str(OUT), pagesize=(pw, ph))
-    c.setTitle("Yuar Francis Ayul — Opium Visuals portfolio")
+    c.setTitle("Yuar Ayul Kurosaki — Opium Visuals portfolio")
     c.setAuthor(NAME.title())
     for im, links in pages:
         buf = io.BytesIO()

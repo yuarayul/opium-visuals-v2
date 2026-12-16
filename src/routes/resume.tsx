@@ -9,9 +9,9 @@ import { Txt } from "@/components/portfolio/Txt";
 import { experience, isPlaceholder, profile, quickFacts, skills, strengths } from "@/data/profile";
 import { featuredProjects } from "@/data/projects";
 
-const TITLE = "Resume — Yuar Francis Ayul, Brand & Visual Identity Designer";
+const TITLE = "Resume — Yuar Ayul Kurosaki, Brand & Visual Identity Designer";
 const DESCRIPTION =
-  "Yuar Francis Ayul: brand and visual identity designer in Nairobi (EAT, UTC+3), founder of Opium Visuals. Open to mid–senior remote design roles.";
+  "Yuar Ayul Kurosaki: brand and visual identity designer in Nairobi (EAT, UTC+3), founder of Opium Visuals. Open to mid–senior remote design roles.";
 
 export const Route = createFileRoute("/resume")({
   head: () => ({
