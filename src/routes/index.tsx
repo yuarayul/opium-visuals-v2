@@ -55,7 +55,7 @@ function HomePage() {
             <p className="order-1 text-sm font-black text-ink-black md:mb-6">
               {profile.studio} — {profile.location} / REMOTE
             </p>
-            <h1 id="hero-title" className="order-2 text-5xl font-black leading-[0.88] sm:text-6xl lg:text-7xl xl:text-8xl">
+            <h1 id="hero-title" className="order-2 text-5xl font-black leading-[0.88] sm:text-6xl xl:text-7xl">
               IDENTITIES FOR MUSIC, EVENTS &amp; THE BRANDS AROUND THEM.
             </h1>
             <p className="order-4 max-w-xl text-base font-bold normal-case md:mt-8 leading-relaxed sm:text-lg">
@@ -156,7 +156,9 @@ function HomePage() {
                   <figcaption className="mt-3">
                     <p className="text-xs font-black text-ink-black">{item.title}</p>
                     <p className="mt-1 text-base font-black leading-tight sm:text-lg">{item.name}</p>
-                    <p className="mt-1 text-xs font-bold opacity-80">{[item.client, item.year].filter(Boolean).join(" / ")}</p>
+                    {(item.client || item.year) && (
+                      <p className="mt-1 text-xs font-bold opacity-80">{[item.client, item.year].filter(Boolean).join(" / ")}</p>
+                    )}
                   </figcaption>
                 </figure>
               </li>
