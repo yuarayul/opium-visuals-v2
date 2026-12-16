@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Download } from "lucide-react";
 
 import { CaseCard } from "@/components/portfolio/CaseCard";
+import { CaseGridFiller } from "@/components/portfolio/CaseGridFiller";
 import { PageShell } from "@/components/portfolio/PageShell";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { Ticker } from "@/components/portfolio/Ticker";
@@ -111,6 +112,7 @@ function ResumePage() {
             {featuredProjects.map((item) => (
               <CaseCard key={item.id} item={item} />
             ))}
+            <CaseGridFiller count={featuredProjects.length} />
           </div>
         </section>
 

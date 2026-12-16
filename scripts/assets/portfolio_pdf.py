@@ -107,18 +107,39 @@ CASES = [
          showcase=["work/kaaskazini/showcase-04.webp", "work/kaaskazini/showcase-06.webp",
                    "work/kaaskazini/showcase-07.webp", "work/kaaskazini/showcase-09.webp"],
          mockups=["mockups/kaaskazini-wall.webp", "mockups/kaaskazini-phone.webp"]),
-    dict(slug="nuru-soul-tie", n="02", label="EVENT IDENTITY", name="NURU: SOUL-TIE", board="eventidentity2.webp",
+    dict(slug="maskani", n="02", label="BRAND IDENTITY", name="MASKANI", board="work/maskani/showcase-01.webp",
+         summary="Identity, social and event collateral for Maskani, a live-music collective with a studio in Tacoma and pop-up nights in other cities.",
+         facts=[("CLIENT", "MASKANI, TACOMA, WA"), ("YEAR", "2026"), ("LOCATION", "TACOMA, WA, USA"),
+                ("MY ROLE", "BRAND IDENTITY AND SOCIAL DESIGN")],
+         deliverables=["LIQUID CHROME WORDMARK", "M-IN-ARCH ICON AND OUTLINE", "PALETTE, TYPE AND EFFECTS",
+                       "INSTAGRAM PROFILE, FEED, STORIES", "TICKETS, PASSES AND STUDIO NEON"],
+         # Brief, approach and outcome come from the client's own showcase deck (same text as the site).
+         story=[("THE BRIEF", "Maskani is the Swahili word for home. It is a live-music collective with a studio in Tacoma for "
+                 "testing new sounds, and pop-up nights that carry that room to other cities. The owner is the resident DJ. "
+                 "The identity had to read as a home for people who take music whole."),
+                ("THE APPROACH", "A liquid chrome wordmark with a soft glow is the main signature. The icon puts the M inside an "
+                 "arched Swahili-coast door, with an outlined version for jade and photography. Night green gives the logo a "
+                 "stage: jade does the work, aqua catches highlights, chrome keeps it crisp."),
+                ("THE OUTCOME", "The icon becomes the Instagram profile picture and highlights, and every post and story keeps to "
+                 "one wordmark, one line, one action. Black tickets carry the glowing wordmark, a crew pass the icon, and the "
+                 "Tacoma studio a neon wordmark in a room kept dark so the sound is the focus.")],
+         palette=[("JADE", "#3FBF8F"), ("NIGHT GREEN", "#0B3A2B"), ("MIDNIGHT", "#031410"), ("AQUA GLINT", "#68E8D8"),
+                  ("CHROME", "#EAF1F1")],
+         showcase=["work/maskani/showcase-03.webp", "work/maskani/showcase-06.webp", "work/maskani/showcase-08.webp"],
+         portrait=True,
+         mockups=[]),
+    dict(slug="nuru-soul-tie", n="03", label="EVENT IDENTITY", name="NURU: SOUL-TIE", board="eventidentity2.webp",
          summary="Event identity for Nuru: Soul-Tie at Nairobi Street Kitchen in August 2026.",
          facts=[("CLIENT", "NAIROBI STREET KITCHEN"), ("YEAR", "2026"), ("LOCATION", "NAIROBI, KENYA"),
                 ("MY ROLE", "EVENT IDENTITY DESIGN")],
          deliverables=["NURU LOGO", "MAIN EVENT POSTER", "ARTIST LINE-UP POSTERS"],
          mockups=["mockups/nuru-wheatpaste.webp", "mockups/nuru-phone.webp"]),
-    dict(slug="chrch", n="03", label="ALBUM IDENTITY", name="CHRCH", board="albumdirection1.webp",
+    dict(slug="chrch", n="04", label="ALBUM IDENTITY", name="CHRCH", board="albumdirection1.webp",
          summary="Album visual direction for Chrch: cover art, an alternate cover and vinyl artwork.",
          facts=[("CLIENT", "CHRCH"), ("YEAR", "2025"), ("MY ROLE", "ALBUM VISUAL DIRECTION")],
          deliverables=["COVER ART", "ALTERNATE COVER", "VINYL ARTWORK"],
          mockups=["mockups/chrch-sleeve.webp"]),
-    dict(slug="fusion-dance", n="04", label="EVENT IDENTITY", name="FUSION DANCE", board="eventidentity1.webp",
+    dict(slug="fusion-dance", n="05", label="EVENT IDENTITY", name="FUSION DANCE", board="eventidentity1.webp",
          summary="Event identity for Fusion Dance: key posters, headliner artwork, date graphics and tiered wristbands.",
          facts=[("CLIENT", "FUSION DANCE"), ("YEAR", "2025"), ("MY ROLE", "EVENT IDENTITY DESIGN")],
          deliverables=["KEY POSTER", "HEADLINER POSTER", "DATE AND TIME ARTWORK", "REGULAR, VIP AND VVIP WRISTBANDS"],
@@ -211,11 +232,14 @@ def story_page(c):
         y = H - 230
         d.line([(M, y - 40), (W - M, y - 40)], fill=BLACK, width=3)
         d.text((M, y), "PALETTE", font=font(22), fill=BLACK)
+        n = len(c["palette"])
+        step = min(420, (W - 2 * M - 250) // n)
+        sq = 120 if n <= 3 else 96
         for i, (name, hexv) in enumerate(c["palette"]):
-            x = M + 250 + i * 420
-            d.rectangle([x, y, x + 120, y + 120], fill=hexv, outline=BLACK, width=3)
-            d.text((x + 145, y + 30), name, font=font(26), fill=WHITE)
-            d.text((x + 145, y + 70), hexv, font=font(22), fill=BLACK)
+            x = M + 250 + i * step
+            d.rectangle([x, y, x + sq, y + sq], fill=hexv, outline=BLACK, width=3)
+            d.text((x + sq + 22, y + sq // 2 - 32), name, font=font(26 if n <= 3 else 22), fill=WHITE)
+            d.text((x + sq + 22, y + sq // 2 + 6), hexv, font=font(22 if n <= 3 else 19), fill=BLACK)
     return im, []
 
 
@@ -226,13 +250,23 @@ def showcase_page(c):
     d.text((W - M - d.textlength(note, font=font(22)), 50), note, font=font(22), fill=PINK)
     d.line([(M, 92), (W - M, 92)], fill=PINK, width=3)
     gap, top = 40, 130
-    sh = (H - top - 60 - gap) // 2
-    sw = sh * 16 // 9
-    x_start = (W - (2 * sw + gap)) // 2
-    for i, src in enumerate(c["showcase"]):
-        x = x_start + (i % 2) * (sw + gap)
-        y = top + (i // 2) * (sh + gap)
-        place(im, src, (x, y, x + sw, y + sh), border=False)
+    if c.get("portrait"):
+        # portrait (3:4) deck pages sit in one row
+        k = len(c["showcase"])
+        sw = (W - 2 * M - (k - 1) * gap) // k
+        sh = sw * 4 // 3
+        y = top + (H - top - 60 - sh) // 2
+        for i, src in enumerate(c["showcase"]):
+            x = M + i * (sw + gap)
+            place(im, src, (x, y, x + sw, y + sh), border=False)
+    else:
+        sh = (H - top - 60 - gap) // 2
+        sw = sh * 16 // 9
+        x_start = (W - (2 * sw + gap)) // 2
+        for i, src in enumerate(c["showcase"]):
+            x = x_start + (i % 2) * (sw + gap)
+            y = top + (i // 2) * (sh + gap)
+            place(im, src, (x, y, x + sw, y + sh), border=False)
     return im, [((W - M - d.textlength(note, font=font(22)), 50, W - M, 76), f"https://{SITE}/work/{c['slug']}")]
 
 

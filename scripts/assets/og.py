@@ -74,6 +74,7 @@ def main():
     card("home", "BRAND • EVENT • ALBUM IDENTITY", "IDENTITIES FOR MUSIC, EVENTS & BRANDS", "ov2.webp")
     card("resume", "IDENTITY DESIGNER • OPEN TO REMOTE ROLES", "YUAR AYUL KUROSAKI", "brandidentity1.webp")
     card("kaaskazini", "BRAND IDENTITY • CASE STUDY", "KAASKAZINI", "brandidentity1.webp")
+    card("maskani", "BRAND IDENTITY • CASE STUDY", "MASKANI", "work/maskani/showcase-01.webp")
     card("nuru-soul-tie", "EVENT IDENTITY • CASE STUDY", "NURU: SOUL-TIE", "eventidentity2.webp")
     card("chrch", "ALBUM IDENTITY • CASE STUDY", "CHRCH", "albumdirection1.webp")
     card("fusion-dance", "EVENT IDENTITY • CASE STUDY", "FUSION DANCE", "eventidentity1.webp")

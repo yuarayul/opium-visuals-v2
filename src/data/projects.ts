@@ -21,7 +21,13 @@ export type CaseStudy = {
   /** Mockups of the work in use (made with scripts/assets/mockups.py). Shown under an "In use" heading. */
   mockups?: { src: string; alt: string }[];
   /** Pages of a full showcase deck, shown under a "Full showcase" heading, with an optional PDF download. */
-  showcase?: { pages: { src: string; alt: string }[]; pdf?: string; pdfLabel?: string };
+  showcase?: {
+    pages: { src: string; alt: string }[];
+    pdf?: string;
+    pdfLabel?: string;
+    /** Landscape decks (16:9) show one page per row; portrait decks (3:4) show in a grid. */
+    orientation?: "landscape" | "portrait";
+  };
 };
 
 export type ProjectItem = {
@@ -92,6 +98,53 @@ export const projects: ProjectItem[] = [
           { src: "/work/kaaskazini/showcase-09.webp", alt: "Edition I and Edition II posters side by side" },
           { src: "/work/kaaskazini/showcase-10.webp", alt: "Poster details: ancestral motifs, line-up type and the venue sign-off" },
           { src: "/work/kaaskazini/showcase-11.webp", alt: "Pages from the event proposal deck for venue partners" },
+        ],
+      },
+    },
+  },
+  {
+    id: 14,
+    slug: "maskani",
+    title: "BRAND IDENTITY",
+    name: "MASKANI",
+    client: "MASKANI, TACOMA, WA",
+    image: "/work/maskani/showcase-01.webp",
+    section: "brand",
+    year: "2026",
+    featured: true,
+    caseStudy: {
+      summary: "Identity, social and event collateral for Maskani, a live-music collective with a studio in Tacoma and pop-up nights in other cities.",
+      location: "TACOMA, WA, USA",
+      role: "BRAND IDENTITY AND SOCIAL DESIGN",
+      deliverables: [
+        "LIQUID CHROME WORDMARK",
+        "M-IN-ARCH ICON AND OUTLINED VERSION",
+        "FIVE-COLOUR PALETTE, TYPE AND EFFECTS",
+        "INSTAGRAM PROFILE, FEED AND STORIES",
+        "TICKETS, CREW PASS AND STICKER",
+        "NEON SIGNAGE FOR THE TACOMA STUDIO",
+      ],
+      brief:
+        "Maskani is the Swahili word for home. It is a live-music collective with a studio in Tacoma for testing new sounds, and pop-up nights that carry that room to other cities. The owner is the resident DJ. The identity had to read as a home for people who take music whole.",
+      approach:
+        "The main signature is a liquid chrome wordmark with a soft glow. The icon puts the M inside an arched Swahili-coast door, because Maskani means home, and an outlined version works on jade, light grounds and photography. Deep night green gives the logo a stage: jade does the work, aqua catches highlights and chrome keeps things crisp. The type is clean and rounded, with heavy rounded headlines for impact and a friendly geometric sans for everything else.",
+      outcome:
+        "The system carries through every place people meet Maskani. On Instagram the icon becomes the profile picture and highlight covers, while the wordmark and clean colour posts fill the grid. Feed posts and stories keep to one rule: big wordmark, one line, one action. At the door there are black tickets with the glowing wordmark, a crew pass carrying the icon and a jade sticker for the crowd. In the Tacoma studio a neon wordmark sits on the wall, with the room kept dark so the sound is the focus.",
+      gallery: [],
+      showcase: {
+        orientation: "portrait",
+        pdf: "/maskani-brand-showcase.pdf",
+        pdfLabel: "DOWNLOAD THE SHOWCASE (PDF, 10 MB)",
+        pages: [
+          { src: "/work/maskani/showcase-01.webp", alt: "Maskani showcase cover: the liquid chrome wordmark glowing on deep green" },
+          { src: "/work/maskani/showcase-02.webp", alt: "The idea: the M-in-arch icon beside the story of the collective" },
+          { src: "/work/maskani/showcase-03.webp", alt: "The logo suite: wordmark, icon and the outlined version on jade" },
+          { src: "/work/maskani/showcase-04.webp", alt: "The palette: jade, night green, midnight, aqua glint and chrome" },
+          { src: "/work/maskani/showcase-05.webp", alt: "Type and effects: rounded display type, liquid chrome and soft neon glow" },
+          { src: "/work/maskani/showcase-06.webp", alt: "The Instagram profile on a phone, with the icon as profile picture and highlights" },
+          { src: "/work/maskani/showcase-07.webp", alt: "A feed post and two stories in the same look" },
+          { src: "/work/maskani/showcase-08.webp", alt: "A black ticket for Tacoma, a crew pass with the icon and a jade sticker" },
+          { src: "/work/maskani/showcase-09.webp", alt: "The Tacoma studio: a neon wordmark on the wall between two speakers" },
         ],
       },
     },

@@ -157,7 +157,11 @@ function CaseStudyPage() {
                 </a>
               )}
             </div>
-            <ol className="mx-auto grid max-w-6xl gap-4 sm:gap-6">
+            <ol
+              className={`mx-auto grid gap-4 sm:gap-6 ${
+                study.showcase.orientation === "portrait" ? "max-w-7xl sm:grid-cols-2 lg:grid-cols-3" : "max-w-6xl"
+              }`}
+            >
               {study.showcase.pages.map((pg, index) => (
                 <li key={pg.src}>
                   <img
@@ -165,8 +169,8 @@ function CaseStudyPage() {
                     decoding="async"
                     src={pg.src}
                     alt={pg.alt}
-                    width={1920}
-                    height={1080}
+                    width={study.showcase?.orientation === "portrait" ? 1080 : 1920}
+                    height={study.showcase?.orientation === "portrait" ? 1440 : 1080}
                     className="h-auto w-full border-2 border-ink-black bg-ink-black"
                   />
                   <span className="sr-only">Page {index + 1}</span>
