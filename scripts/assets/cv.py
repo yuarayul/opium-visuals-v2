@@ -113,7 +113,7 @@ CONTACT = [
     ("NAIROBI, KENYA · EAT (UTC+3)", None),
     ("yuarfrank@gmail.com", "mailto:yuarfrank@gmail.com"),
     ("+254 115 503 135", "tel:+254115503135"),
-    ("opiumvisuals.site", "https://opiumvisuals.site"),
+    ("opium-visuals-v2.vercel.app", "https://opium-visuals-v2.vercel.app"),
 ]
 
 PROFILE = (
@@ -256,7 +256,7 @@ def build() -> Page:
 
     y = section_heading(p, M, y + 1, main_w, "SELECTED WORK")
     for name, slug, desc in WORK:
-        url = f"https://opiumvisuals.site/work/{slug}"
+        url = f"https://opium-visuals-v2.vercel.app/work/{slug}"
         p.text(M, y, name, "black", 9.5, INK, url)
         p.text(M + main_w - measure("VIEW CASE STUDY →", "bold", 7.2), y, "VIEW CASE STUDY →", "bold", 7.2, PINK, url)
         y += 12.5
@@ -292,8 +292,8 @@ def build() -> Page:
     fy = H - 34
     p.rect(M, fy - 12, W - 2 * M, 2, INK)
     p.text(M, fy + 4, "PORTFOLIO AND CASE STUDIES", "black", 8, INK)
-    url_t = "OPIUMVISUALS.SITE"
-    p.text(M + measure("PORTFOLIO AND CASE STUDIES", "black", 8) + 10, fy + 4, url_t, "black", 8, PINK, "https://opiumvisuals.site")
+    url_t = "OPIUM-VISUALS-V2.VERCEL.APP"
+    p.text(M + measure("PORTFOLIO AND CASE STUDIES", "black", 8) + 10, fy + 4, url_t, "black", 8, PINK, "https://opium-visuals-v2.vercel.app")
     ig = "INSTAGRAM @OPIUMVISUALS"
     p.text(W - M - measure(ig, "black", 8), fy + 4, ig, "black", 8, INK, "https://www.instagram.com/opiumvisuals")
     return p
