@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 
 import { CaseCard } from "@/components/portfolio/CaseCard";
 import { PageShell } from "@/components/portfolio/PageShell";
@@ -135,6 +135,44 @@ function CaseStudyPage() {
                 <img key={mock.src} loading="lazy" decoding="async" src={mock.src} alt={mock.alt} className="h-auto w-full" />
               ))}
             </div>
+          </section>
+        )}
+
+        {study.showcase && study.showcase.pages.length > 0 && (
+          <section className="border-b-2 border-ink-black p-4 sm:p-8 md:p-12" aria-labelledby="showcase-title">
+            <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <h2 id="showcase-title" className="text-3xl font-black sm:text-5xl">
+                  FULL SHOWCASE
+                </h2>
+                <p className="mt-2 text-xs font-black text-ink-black">{study.showcase.pages.length} PAGES FROM THE IDENTITY DECK</p>
+              </div>
+              {study.showcase.pdf && (
+                <a
+                  href={study.showcase.pdf}
+                  download=""
+                  className="inline-flex items-center justify-center gap-2 border-2 border-ink-black bg-ink-black px-6 py-4 text-sm font-black text-brutalist-pink transition-colors hover:bg-off-white hover:text-ink-black"
+                >
+                  {study.showcase.pdfLabel ?? "DOWNLOAD THE SHOWCASE (PDF)"} <Download className="size-4" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+            <ol className="mx-auto grid max-w-6xl gap-4 sm:gap-6">
+              {study.showcase.pages.map((pg, index) => (
+                <li key={pg.src}>
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={pg.src}
+                    alt={pg.alt}
+                    width={1920}
+                    height={1080}
+                    className="h-auto w-full border-2 border-ink-black bg-ink-black"
+                  />
+                  <span className="sr-only">Page {index + 1}</span>
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 

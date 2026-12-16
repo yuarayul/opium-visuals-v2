@@ -20,6 +20,8 @@ export type CaseStudy = {
   gallery: string[];
   /** Mockups of the work in use (made with scripts/assets/mockups.py). Shown under an "In use" heading. */
   mockups?: { src: string; alt: string }[];
+  /** Pages of a full showcase deck, shown under a "Full showcase" heading, with an optional PDF download. */
+  showcase?: { pages: { src: string; alt: string }[]; pdf?: string; pdfLabel?: string };
 };
 
 export type ProjectItem = {
@@ -54,18 +56,44 @@ export const projects: ProjectItem[] = [
     year: "2026",
     featured: true,
     caseStudy: {
-      summary: "Brand identity for Kaaskazini, an African electronic music night in Leeds, UK.",
+      summary: "Identity system, poster series and pitch collateral for Kaaskazini, an African electronic music night in Leeds, UK.",
       location: "LEEDS, UK (REMOTE FROM NAIROBI)",
       role: "BRAND IDENTITY AND POSTER DESIGN",
-      deliverables: ["LOGO MARK IN THREE TREATMENTS", "WORDMARK", "ARTIST POSTERS", "HEADLINE POSTERS FOR TWO EDITIONS"],
-      brief: "[ADD THE BRIEF: WHAT KAASKAZINI NEEDED AND WHO THE NIGHT IS FOR, IN 2–3 SENTENCES]",
-      approach: "[ADD YOUR APPROACH: WHERE THE MARK CAME FROM, AND WHY THIS TYPE, COLOUR AND IMAGERY]",
-      outcome: "[ADD THE OUTCOME: E.G. HOW THE IDENTITY WAS USED ACROSS EDITIONS, OR A RESULT YOU CAN SHARE]",
+      deliverables: [
+        "HAND-DRAWN LOGOMARK, POSITIVE AND REVERSED",
+        "CONDENSED WORDMARK AND THREE-COLOUR PALETTE",
+        "HEADLINE POSTERS FOR TWO EDITIONS",
+        "ARTIST LINE-UP POSTERS",
+        "EVENT PROPOSAL DECK FOR VENUE PARTNERS",
+      ],
+      brief:
+        "Kaaskazini, from the Swahili for \u201cnorth\u201d, is an African electronic music night in Leeds, built to make room for more experimental sets and a new wave of DJs. Its sound goes beyond Afrohouse into tribal house, ancestral house, afrotech and gqom, for seasoned listeners across the UK and younger crowds new to the genre, in rooms of 200+. The ask was a logomark and a poster system, starting with a first poster that carried only the name and the icon.",
+      approach:
+        "The feeling to capture was energised and liberated, like sand leaving your hands into open air: coarse, gritty texture for the heavy pulse of gqom and afrotech, and a smoother release for ancestral and tribal house. I drew three logomark directions by hand and chose a symmetrical mark that reads as a carved tribal mask until you spot the knobs, faders and speaker cones. The type is ultra-condensed capitals in three colours only: black, white and signal orange.",
+      outcome:
+        "Edition I landed on a red field with DJ decks worn as a headdress, for Headrow House on 06/06/2026. Edition II moved from two black and white drafts to a grainy red and black final with mirrored carved masks and the line-up Guta, Artist Lebo and DJ Alicia, on 19.09.26. The same system carries through the artist posters and an event proposal that pitches the concept, audience and track record to venue partners.",
       gallery: ["/ov2.webp"],
       mockups: [
         { src: "/mockups/kaaskazini-wall.webp", alt: "Mockup: the two Kaaskazini headline posters pasted on a wall" },
         { src: "/mockups/kaaskazini-phone.webp", alt: "Mockup: the DJ Guta artist poster on a phone screen" },
       ],
+      showcase: {
+        pdf: "/kaaskazini-brand-identity-showcase.pdf",
+        pdfLabel: "DOWNLOAD THE SHOWCASE (PDF, 13 MB)",
+        pages: [
+          { src: "/work/kaaskazini/showcase-01.webp", alt: "Kaaskazini showcase cover: orange condensed wordmark and the hand-drawn mark" },
+          { src: "/work/kaaskazini/showcase-02.webp", alt: "The night, the sound and the audience, beside the Edition I poster" },
+          { src: "/work/kaaskazini/showcase-03.webp", alt: "The mood: heavy beats, melodic release and the deliverable" },
+          { src: "/work/kaaskazini/showcase-04.webp", alt: "Three hand-drawn logomark directions, with the chosen one marked" },
+          { src: "/work/kaaskazini/showcase-05.webp", alt: "The logomark in positive and reversed versions" },
+          { src: "/work/kaaskazini/showcase-06.webp", alt: "The condensed wordmark and the black, white and orange palette" },
+          { src: "/work/kaaskazini/showcase-07.webp", alt: "Two poster directions: raw red and refined terracotta orange" },
+          { src: "/work/kaaskazini/showcase-08.webp", alt: "Edition II from two black and white drafts to the red and black final" },
+          { src: "/work/kaaskazini/showcase-09.webp", alt: "Edition I and Edition II posters side by side" },
+          { src: "/work/kaaskazini/showcase-10.webp", alt: "Poster details: ancestral motifs, line-up type and the venue sign-off" },
+          { src: "/work/kaaskazini/showcase-11.webp", alt: "Pages from the event proposal deck for venue partners" },
+        ],
+      },
     },
   },
   {

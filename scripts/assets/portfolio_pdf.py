@@ -1,8 +1,8 @@
-"""Builds public/opiumvisuals-portfolio.pdf, a 10-page landscape portfolio for job applications.
+"""Builds public/opiumvisuals-portfolio.pdf, a landscape portfolio for job applications.
 
 Run from the repo root after mockups.py:  python3 scripts/assets/portfolio_pdf.py
 Needs Pillow, reportlab and the Inter font. Text comes from the site's data; the case study
-brief, approach and outcome are left out until they are filled in on the site (see CASES below).
+brief, approach and outcome are left out until they are filled in on the site (see CASES below);\na case with a "story" gets its own story page, and one with "showcase" a page of four deck pages.
 """
 import io
 import os
@@ -86,10 +86,26 @@ def rule_list(d, x, y, items, width, f=None, gap=18):
 
 CASES = [
     dict(slug="kaaskazini", n="01", label="BRAND IDENTITY", name="KAASKAZINI", board="brandidentity1.webp",
-         summary="Brand identity for Kaaskazini, an African electronic music night in Leeds, UK.",
+         summary="Identity system, poster series and pitch collateral for Kaaskazini, an African electronic music night in Leeds, UK.",
          facts=[("CLIENT", "KAASKAZINI, LEEDS"), ("YEAR", "2026"), ("LOCATION", "LEEDS, UK (REMOTE FROM NAIROBI)"),
                 ("MY ROLE", "BRAND IDENTITY AND POSTER DESIGN")],
-         deliverables=["LOGO MARK IN THREE TREATMENTS", "WORDMARK", "ARTIST POSTERS", "HEADLINE POSTERS FOR TWO EDITIONS"],
+         deliverables=["HAND-DRAWN LOGOMARK", "CONDENSED WORDMARK AND PALETTE", "POSTERS FOR TWO EDITIONS",
+                       "ARTIST LINE-UP POSTERS", "EVENT PROPOSAL DECK"],
+         # Brief, approach and outcome come from the client's own showcase deck (same text as the site).
+         story=[("THE BRIEF", "Kaaskazini, from the Swahili for \u201cnorth\u201d, is an African electronic music night in Leeds, built to "
+                 "make room for more experimental sets and a new wave of DJs: tribal house, ancestral house, afrotech and gqom, "
+                 "for rooms of 200+. The ask was a logomark and a poster system, starting with a poster that carried only the "
+                 "name and the icon."),
+                ("THE APPROACH", "Energised and liberated, like sand leaving your hands into open air: coarse texture for the heavy "
+                 "pulse of gqom and afrotech, a smoother release for ancestral and tribal house. I drew three logomark directions "
+                 "by hand and chose a symmetrical mark that reads as a carved mask until you spot the faders and speaker cones. "
+                 "Ultra-condensed capitals in black, white and signal orange."),
+                ("THE OUTCOME", "Edition I landed on a red field with DJ decks worn as a headdress, for Headrow House on "
+                 "06/06/2026. Edition II moved from black and white drafts to a grainy red and black final with mirrored carved "
+                 "masks, on 19.09.26. The system carries through the artist posters and an event proposal for venue partners.")],
+         palette=[("BLACK", "#000000"), ("WHITE", "#FFFFFF"), ("SIGNAL ORANGE", "#FF6400")],
+         showcase=["work/kaaskazini/showcase-04.webp", "work/kaaskazini/showcase-06.webp",
+                   "work/kaaskazini/showcase-07.webp", "work/kaaskazini/showcase-09.webp"],
          mockups=["mockups/kaaskazini-wall.webp", "mockups/kaaskazini-phone.webp"]),
     dict(slug="nuru-soul-tie", n="02", label="EVENT IDENTITY", name="NURU: SOUL-TIE", board="eventidentity2.webp",
          summary="Event identity for Nuru: Soul-Tie at Nairobi Street Kitchen in August 2026.",
@@ -182,6 +198,44 @@ def case_page(c):
     return im, []
 
 
+def story_page(c):
+    im, d = page()
+    header(d, f"CASE STUDY {c['n']} — THE STORY", c["name"])
+    cw = (W - 2 * M - 2 * 50) // 3
+    for i, (label, text) in enumerate(c["story"]):
+        x = M + i * (cw + 50)
+        d.line([(x, 160), (x + cw, 160)], fill=BLACK, width=3)
+        d.text((x, 185), label, font=font(30), fill=BLACK)
+        para(d, (x, 260), text, font(33, "Bold"), cw, lh=1.36)
+    if c.get("palette"):
+        y = H - 230
+        d.line([(M, y - 40), (W - M, y - 40)], fill=BLACK, width=3)
+        d.text((M, y), "PALETTE", font=font(22), fill=BLACK)
+        for i, (name, hexv) in enumerate(c["palette"]):
+            x = M + 250 + i * 420
+            d.rectangle([x, y, x + 120, y + 120], fill=hexv, outline=BLACK, width=3)
+            d.text((x + 145, y + 30), name, font=font(26), fill=WHITE)
+            d.text((x + 145, y + 70), hexv, font=font(22), fill=BLACK)
+    return im, []
+
+
+def showcase_page(c):
+    im, d = page(BLACK)
+    d.text((M, 50), f"{c['name']} — FROM THE SHOWCASE DECK", font=font(22), fill=PINK)
+    note = "FULL DECK AT OPIUMVISUALS.SITE"
+    d.text((W - M - d.textlength(note, font=font(22)), 50), note, font=font(22), fill=PINK)
+    d.line([(M, 92), (W - M, 92)], fill=PINK, width=3)
+    gap, top = 40, 130
+    sh = (H - top - 60 - gap) // 2
+    sw = sh * 16 // 9
+    x_start = (W - (2 * sw + gap)) // 2
+    for i, src in enumerate(c["showcase"]):
+        x = x_start + (i % 2) * (sw + gap)
+        y = top + (i // 2) * (sh + gap)
+        place(im, src, (x, y, x + sw, y + sh), border=False)
+    return im, [((W - M - d.textlength(note, font=font(22)), 50, W - M, 76), f"https://{SITE}/work/{c['slug']}")]
+
+
 def mockup_page(c):
     im, d = page(BLACK)
     d.text((M, 50), f"{c['name']} — IN USE", font=font(22), fill=PINK)
@@ -249,6 +303,10 @@ def main():
     pages = [cover(), about()]
     for c in CASES:
         pages.append(case_page(c))
+        if c.get("story"):
+            pages.append(story_page(c))
+        if c.get("showcase"):
+            pages.append(showcase_page(c))
         if len(c["mockups"]) == 2:
             pages.append(mockup_page(c))
     # single-mockup cases share one page
