@@ -40,6 +40,8 @@ export type ProjectItem = {
   name: string;
   client?: string;
   image: string;
+  /** Optional 4:5 image for cards, when the main image is another shape (e.g. a square album cover). */
+  cardImage?: string;
   /** Which identities page this project appears on. Leave out to show it on the home page only. */
   section?: SectionKey;
   year?: string;
@@ -171,6 +173,31 @@ export const projects: ProjectItem[] = [
       mockups: [
         { src: "/mockups/nuru-wheatpaste.webp", alt: "Mockup: the Nuru main poster and seven artist posters pasted along a wall" },
         { src: "/mockups/nuru-phone.webp", alt: "Mockup: the Nuru: Soul-Tie main poster on a phone screen" },
+      ],
+    },
+  },
+  {
+    id: 15,
+    slug: "siah",
+    title: "ALBUM IDENTITY",
+    name: "SIAH",
+    client: "BIRRR",
+    image: "/work/siah/cover.webp",
+    cardImage: "/work/siah/card.webp",
+    section: "album",
+    featured: true,
+    caseStudy: {
+      summary: "Cover art and CD artwork for Birrr's Afrohouse version of \u201cSiah\u201d by Tayna, release 005 on Birrr Production.",
+      location: "[ADD LOCATION]",
+      role: "ALBUM VISUAL DIRECTION",
+      deliverables: ["COVER ART", "CD ARTWORK", "SLEEVE AND CD MOCKUPS"],
+      brief: "[ADD THE BRIEF: WHAT BIRRR WANTED THE REMIX TO LOOK LIKE NEXT TO THE ORIGINAL]",
+      approach: "[ADD YOUR APPROACH: THE TWO-TONE PORTRAIT, THE FOLDED PAPER TEXTURE AND THE TYPE]",
+      outcome: "[ADD THE OUTCOME: E.G. RELEASE DATE, WHERE IT CAME OUT, OR THE ARTIST'S RESPONSE]",
+      gallery: [],
+      mockups: [
+        { src: "/work/siah/sleeve-and-cd.webp", alt: "Mockup: the Siah cover as a CD sleeve with the disc sliding out, at two sizes" },
+        { src: "/work/siah/cd.webp", alt: "Mockup: the Siah CD, printed with the two-tone portrait on folded paper" },
       ],
     },
   },

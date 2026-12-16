@@ -53,7 +53,7 @@ function CaseStudyPage() {
   const facts: [string, string][] = [
     ["CLIENT", project.client ?? "—"],
     ["YEAR", project.year ?? "—"],
-    ["LOCATION", study.location],
+    ["LOCATION", isPlaceholder(study.location) ? "—" : study.location],
     ["MY ROLE", study.role],
   ];
 

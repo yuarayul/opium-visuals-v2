@@ -17,7 +17,7 @@ export function CaseCard({ item, columns = 3 }: { item: ProjectItem; columns?: 2
       className={`case-card group flex flex-col border-b-2 border-ink-black p-4 transition-colors duration-500 hover:bg-ink-black focus-visible:outline-2 focus-visible:outline-offset-[-6px] focus-visible:outline-off-white sm:p-6 ${columnBorders[columns]}`}
     >
       <div className="case-card-image aspect-[4/5] overflow-hidden border-2 border-ink-black bg-off-white">
-        <img loading="lazy" decoding="async" src={item.image} alt={`${item.name}: ${item.title.toLowerCase()}`} className="h-full w-full object-cover" />
+        <img loading="lazy" decoding="async" src={item.cardImage ?? item.image} alt={`${item.name}: ${item.title.toLowerCase()}`} className="h-full w-full object-cover" />
       </div>
       <div className="mt-5 flex items-end justify-between gap-4">
         <div>
