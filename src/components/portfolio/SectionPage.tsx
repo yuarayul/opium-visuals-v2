@@ -25,7 +25,7 @@ export function SectionPage({ section }: { section: Section }) {
             <h1 id="section-title" className="max-w-5xl text-5xl font-black leading-[0.9] sm:text-7xl md:text-8xl">
               {section.title}
             </h1>
-            <p className="mt-8 max-w-2xl text-base font-bold leading-relaxed sm:text-lg">{section.description}</p>
+            <p className="mt-8 max-w-2xl text-base font-bold normal-case leading-relaxed sm:text-lg">{section.description}</p>
             <a
               href={`/contact?type=${section.contactType}`}
               className="mt-10 inline-flex items-center gap-2 border-2 border-ink-black bg-ink-black px-6 py-4 text-sm font-black text-brutalist-pink transition-colors hover:bg-off-white hover:text-ink-black"

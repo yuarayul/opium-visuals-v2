@@ -120,7 +120,7 @@ PROFILE = (
     "Graphic and motion designer focused on brand identity. I enjoy experimenting with bold "
     "combinations of form and colour to make work that communicates and also feels alive. I lead "
     "design at Opium Visuals, my three-designer studio in Nairobi, making identities for event "
-    "promoters, fashion brands and artists in Kenya and the UK. Open to mid–senior remote roles."
+    "promoters, fashion brands and artists in Kenya, the UK and the US. Open to mid–senior remote roles."
 )
 
 EXPERIENCE = [
@@ -130,8 +130,8 @@ EXPERIENCE = [
         "2024 – PRESENT",
         [
             "Lead all design work for the studio, alongside two other designers working across graphic and motion.",
-            "Work with event promoters, fashion brands and local artists in Nairobi, and music nights in the UK.",
-            "Recent identities: Kaaskazini (Leeds, UK) and Nuru: Soul-Tie (Nairobi Street Kitchen).",
+            "Work with event promoters, fashion brands and local artists in Nairobi, music nights in the UK and a live-music collective in the US.",
+            "Recent identities: Kaaskazini (Leeds, UK), Maskani (Tacoma, US) and Nuru: Soul-Tie (Nairobi Street Kitchen).",
         ],
     ),
     (
@@ -156,6 +156,7 @@ EXPERIENCE = [
 
 WORK = [
     ("KAASKAZINI", "kaaskazini", "Brand identity for an African electronic music night in Leeds, UK."),
+    ("MASKANI", "maskani", "Brand identity for a live-music collective with a studio in Tacoma, US."),
     ("NURU: SOUL-TIE", "nuru-soul-tie", "Event identity: logo, main poster and artist line-up posters."),
     ("CHRCH", "chrch", "Album visual direction: cover art, alternate cover and vinyl artwork."),
     ("FUSION DANCE", "fusion-dance", "Event identity: key posters, headliner artwork, dates and wristbands."),

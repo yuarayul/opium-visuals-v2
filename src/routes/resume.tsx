@@ -35,15 +35,10 @@ const solidButton =
 const outlineButton =
   "inline-flex items-center justify-center gap-2 border-2 border-ink-black px-6 py-4 text-sm font-black transition-colors hover:bg-ink-black hover:text-brutalist-pink";
 
-/** A link button that turns into a visible placeholder when its URL hasn't been filled in. */
+/** A link button that only shows once its URL has been filled in. */
 function MaybeLink({ href, label, className, download }: { href: string; label: string; className: string; download?: boolean }) {
-  if (isPlaceholder(href)) {
-    return (
-      <span className={`${className} cursor-not-allowed`} aria-disabled="true">
-        {label} <Txt>{href}</Txt>
-      </span>
-    );
-  }
+  // A link that hasn't been filled in yet (e.g. LinkedIn) is left off the page.
+  if (isPlaceholder(href)) return null;
   return (
     <a href={href} className={className} {...(download ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}>
       {label} {download ? <Download className="size-4" aria-hidden="true" /> : <ArrowUpRight className="size-4" aria-hidden="true" />}
@@ -59,9 +54,9 @@ function ResumePage() {
           <p className="mb-5 text-sm font-black text-ink-black">FOR HIRING TEAMS</p>
           <h1 className="max-w-6xl text-6xl font-black leading-[0.85] sm:text-8xl md:text-9xl">{profile.name}</h1>
           <p className="mt-6 text-2xl font-black sm:text-4xl">{profile.role}</p>
-          <p className="mt-6 max-w-3xl text-base font-bold leading-relaxed sm:text-lg">
-            OPEN TO MID–SENIOR REMOTE ROLES IN BRAND, VISUAL AND IDENTITY DESIGN, FULL-TIME OR CONTRACT. I BUILD IDENTITY SYSTEMS AND CAMPAIGN
-            ARTWORK FOR MUSIC, EVENTS AND CULTURE-LED BRANDS, AND I RUN MY OWN STUDIO, OPIUM VISUALS.
+          <p className="mt-6 max-w-3xl text-base font-bold normal-case leading-relaxed sm:text-lg">
+            Open to mid–senior remote roles in brand, visual and identity design, full-time or contract. I build identity systems and campaign
+            artwork for music, events and culture-led brands, and I run my own studio, Opium Visuals.
           </p>
           <div className="mt-10 flex flex-col flex-wrap gap-3 sm:flex-row">
             <MaybeLink href={profile.cvUrl} label="DOWNLOAD CV" className={solidButton} download />
@@ -98,7 +93,7 @@ function ResumePage() {
             >
               <p className="p-6 text-sm font-black md:p-10">0{index + 1}</p>
               <h3 className="px-6 pb-4 text-2xl font-black md:p-10 md:text-4xl">{title}</h3>
-              <p className="max-w-2xl px-6 pb-8 text-base font-bold leading-relaxed md:p-10 md:text-lg">{description}</p>
+              <p className="max-w-2xl px-6 pb-8 text-base font-bold normal-case leading-relaxed md:p-10 md:text-lg">{description}</p>
             </article>
           ))}
         </section>
@@ -108,7 +103,7 @@ function ResumePage() {
             <h2 id="work-title" className="text-4xl font-black sm:text-6xl">SELECTED WORK</h2>
             <span className="text-sm font-black">CASE STUDIES</span>
           </div>
-          <div className="grid md:grid-cols-2">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((item) => (
               <CaseCard key={item.id} item={item} />
             ))}
@@ -151,7 +146,7 @@ function ResumePage() {
               <div className="p-6 md:p-12">
                 <h3 className="text-2xl font-black sm:text-3xl">{entry.title}</h3>
                 <p className="mt-1 text-sm font-black opacity-80">{entry.place}</p>
-                <p className="mt-4 max-w-2xl text-base font-bold leading-relaxed">{entry.description}</p>
+                <p className="mt-4 max-w-2xl text-base font-bold normal-case leading-relaxed">{entry.description}</p>
               </div>
             </article>
           ))}

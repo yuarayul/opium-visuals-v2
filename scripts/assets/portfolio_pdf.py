@@ -172,11 +172,11 @@ def about():
     header(d, "ABOUT", NAME)
     d.text((M, 150), "HELLO.", font=font(110), fill=WHITE)
     intro = ("I'm Yuar Ayul Kurosaki, a brand and visual identity designer based in Nairobi. Four years in graphic "
-             "design, the last two focused on identity, for clients in Kenya and the UK. Opium Visuals is my studio, "
+             "design, the last two focused on identity, for clients in Kenya, the UK and the US. Opium Visuals is my studio, "
              "and I'm open to mid–senior remote roles in brand, visual and identity design.")
     y = para(d, (M, 300), intro, font(34, "Bold"), 760, lh=1.35)
     facts = [("BASED IN", "NAIROBI, KENYA — EAT (UTC+3)"), ("EXPERIENCE", "4 YEARS, THE LAST 2 IN BRAND IDENTITY"),
-             ("STUDIO", "FOUNDER OF OPIUM VISUALS, THREE DESIGNERS"), ("CLIENTS", "MUSIC, EVENTS, ARTISTS AND BRANDS IN KENYA AND THE UK"),
+             ("STUDIO", "FOUNDER OF OPIUM VISUALS, THREE DESIGNERS"), ("CLIENTS", "MUSIC, EVENTS, ARTISTS AND BRANDS IN KENYA, THE UK AND THE US"),
              ("WORKING", "REMOTE-FIRST. OVERLAPS A EUROPEAN DAY AND US EAST COAST MORNINGS")]
     y += 40
     for k, v in facts:

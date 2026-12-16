@@ -5,6 +5,7 @@ import { CaseCard } from "@/components/portfolio/CaseCard";
 import { PageShell } from "@/components/portfolio/PageShell";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { Txt } from "@/components/portfolio/Txt";
+import { isPlaceholder } from "@/data/profile";
 import { featuredProjects, getProject } from "@/data/projects";
 import { getSection } from "@/data/sections";
 
@@ -56,11 +57,12 @@ function CaseStudyPage() {
     ["MY ROLE", study.role],
   ];
 
-  const story: [string, string][] = [
+  // Brief, approach and outcome that are still [PLACEHOLDERS] are left off the page until they're written.
+  const story = ([
     ["THE BRIEF", study.brief],
     ["THE APPROACH", study.approach],
     ["THE OUTCOME", study.outcome],
-  ];
+  ] as [string, string][]).filter(([, text]) => !isPlaceholder(text));
 
   return (
     <PageShell>
@@ -71,7 +73,7 @@ function CaseStudyPage() {
           </Link>
           <p className="mt-8 text-sm font-black text-ink-black">{project.title}</p>
           <h1 className="mt-3 max-w-6xl text-6xl font-black leading-[0.85] sm:text-8xl md:text-9xl">{project.name}</h1>
-          <p className="mt-8 max-w-3xl text-lg font-bold leading-relaxed sm:text-xl">
+          <p className="mt-8 max-w-3xl text-lg font-bold normal-case leading-relaxed sm:text-xl">
             <Txt>{study.summary}</Txt>
           </p>
         </header>
@@ -91,10 +93,10 @@ function CaseStudyPage() {
           <img src={project.image} alt={`${project.name}: ${project.title.toLowerCase()} overview`} className="mx-auto h-auto w-full max-w-5xl border-2 border-ink-black" />
         </figure>
 
-        <section className="grid border-b-2 border-ink-black md:grid-cols-[1fr_2fr]" aria-label="Project story">
-          <div className="border-b-2 border-ink-black p-6 md:border-b-0 md:border-r-2 md:p-12">
+        <section className={`grid border-b-2 border-ink-black ${story.length > 0 ? "md:grid-cols-[1fr_2fr]" : ""}`} aria-label="Project story">
+          <div className={`p-6 md:p-12 ${story.length > 0 ? "border-b-2 border-ink-black md:border-b-0 md:border-r-2" : ""}`}>
             <h2 className="text-xs font-black text-ink-black">DELIVERABLES</h2>
-            <ul className="mt-5 space-y-3">
+            <ul className={`mt-5 ${story.length > 0 ? "space-y-3" : "grid gap-3 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3"}`}>
               {study.deliverables.map((entry) => (
                 <li key={entry} className="border-b-2 border-ink-black pb-3 text-base font-black">
                   <Txt>{entry}</Txt>
@@ -102,16 +104,18 @@ function CaseStudyPage() {
               ))}
             </ul>
           </div>
+          {story.length > 0 && (
           <div className="divide-y-2 divide-ink-black">
             {story.map(([label, text]) => (
               <div key={label} className="p-6 md:p-12">
                 <h2 className="text-xs font-black text-ink-black">{label}</h2>
-                <p className="mt-4 max-w-3xl text-lg font-bold leading-relaxed sm:text-xl">
+                <p className="mt-4 max-w-3xl text-lg font-bold normal-case leading-relaxed sm:text-xl">
                   <Txt>{text}</Txt>
                 </p>
               </div>
             ))}
           </div>
+          )}
         </section>
 
         {study.gallery.length > 0 && (
@@ -202,7 +206,7 @@ function CaseStudyPage() {
             </h2>
             <div className="grid md:grid-cols-2">
               {others.map((item) => (
-                <CaseCard key={item.id} item={item} />
+                <CaseCard key={item.id} item={item} columns={2} />
               ))}
             </div>
           </section>

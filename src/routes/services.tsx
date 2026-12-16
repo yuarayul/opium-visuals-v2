@@ -39,8 +39,8 @@ function ServicesPage() {
         <header className="border-b-2 border-ink-black px-4 py-10 sm:px-8 md:px-12 md:py-16">
           <p className="mb-5 text-sm font-black text-ink-black">SERVICES</p>
           <h1 className="max-w-6xl text-5xl font-black leading-[0.88] sm:text-7xl md:text-8xl">ONE STUDIO FOR THE NIGHT, THE BRAND AND THE RECORD.</h1>
-          <p className="mt-8 max-w-2xl text-base font-bold leading-relaxed sm:text-lg">
-            PICK WHAT FITS. EVERY PROJECT IS QUOTED FOR WHAT YOU ACTUALLY NEED, AND WE WORK REMOTELY WITH CLIENTS WELL BEYOND NAIROBI.
+          <p className="mt-8 max-w-2xl text-base font-bold normal-case leading-relaxed sm:text-lg">
+            Pick what fits. Every project is quoted for what you actually need, and we work remotely with clients well beyond Nairobi.
           </p>
         </header>
 
@@ -54,7 +54,7 @@ function ServicesPage() {
                 <h2 id={`service-${section.key}`} className="mt-2 text-4xl font-black leading-none sm:text-5xl">
                   {section.title}
                 </h2>
-                <p className="mt-5 max-w-xl text-base font-bold leading-relaxed">{section.description}</p>
+                <p className="mt-5 max-w-xl text-base font-bold normal-case leading-relaxed">{section.description}</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <a
                     href={`/contact?type=${section.contactType}`}
@@ -103,7 +103,7 @@ function ServicesPage() {
               <div key={number} className="border-b-2 border-ink-black p-6 last:border-b-0 sm:odd:border-r-2 lg:border-b-0 lg:border-r-2 lg:last:border-r-0 md:p-10">
                 <p className="text-sm font-black text-ink-black">{number}</p>
                 <h3 className="mt-3 text-2xl font-black sm:text-3xl">{title}</h3>
-                <p className="mt-4 text-sm font-bold leading-relaxed sm:text-base">{description}</p>
+                <p className="mt-4 text-sm font-bold normal-case leading-relaxed sm:text-base">{description}</p>
               </div>
             ))}
           </div>

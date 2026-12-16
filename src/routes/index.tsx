@@ -4,7 +4,6 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { CaseCard } from "@/components/portfolio/CaseCard";
 import { CaseGridFiller } from "@/components/portfolio/CaseGridFiller";
 import { PageShell } from "@/components/portfolio/PageShell";
-import { Project } from "@/components/portfolio/Project";
 import { SectionNav } from "@/components/portfolio/SectionNav";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { Ticker } from "@/components/portfolio/Ticker";
@@ -32,28 +31,38 @@ export const Route = createFileRoute("/")({
 
 const audienceImages: Record<SectionKey, string> = {
   event: "/eventidentity2.webp",
-  brand: "/brandidentity1.webp",
+  brand: "/work/maskani/showcase-01.webp",
   album: "/albumdirection1.webp",
 };
+
+/** The two newest brand identities, shown on the first screen. */
+const heroWork = ["maskani", "kaaskazini"].flatMap((slug) => featuredProjects.filter((item) => item.slug === slug));
+
+/** Pieces not already shown as a case study above, so the home page doesn't repeat itself. */
+const moreWork = projects.filter((item) => !item.caseStudy && !item.relatedCase);
 
 function HomePage() {
   return (
     <PageShell>
       <main>
-        {/* Hero: who, what, and the two paths in. */}
-        <section className="border-b-2 border-ink-black px-4 pb-12 pt-10 sm:px-8 md:px-12 md:pb-20 md:pt-16" aria-labelledby="hero-title">
-          <p className="mb-6 text-sm font-black text-ink-black">
-            {profile.studio} — {profile.location} / REMOTE
-          </p>
-          <h1 id="hero-title" className="max-w-6xl text-5xl font-black leading-[0.88] sm:text-7xl md:text-8xl lg:text-9xl">
-            IDENTITIES FOR MUSIC, EVENTS &amp; THE BRANDS AROUND THEM.
-          </h1>
-          <div className="mt-10 grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-end">
-            <p className="max-w-2xl text-base font-bold leading-relaxed sm:text-lg">
-              I&apos;M {profile.name}, A BRAND AND VISUAL IDENTITY DESIGNER. FOUR YEARS IN GRAPHIC DESIGN, THE LAST TWO FOCUSED ON IDENTITY,
-              FOR CLIENTS IN KENYA AND THE UK. OPIUM VISUALS IS MY STUDIO.
+        {/* Hero: who, what, the best work on the first screen, and the two paths in. */}
+        <section
+          className="flex flex-col gap-6 border-b-2 border-ink-black px-4 pb-10 pt-8 sm:px-8 md:grid md:grid-cols-[1.15fr_1fr] md:gap-10 md:px-12 md:pb-16 md:pt-14"
+          aria-labelledby="hero-title"
+        >
+          {/* On phones the work sits between the headline and the intro, so it shows on the first screen. */}
+          <div className="contents md:flex md:flex-col">
+            <p className="order-1 text-sm font-black text-ink-black md:mb-6">
+              {profile.studio} — {profile.location} / REMOTE
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row md:justify-end">
+            <h1 id="hero-title" className="order-2 text-5xl font-black leading-[0.88] sm:text-6xl lg:text-7xl xl:text-8xl">
+              IDENTITIES FOR MUSIC, EVENTS &amp; THE BRANDS AROUND THEM.
+            </h1>
+            <p className="order-4 max-w-xl text-base font-bold normal-case md:mt-8 leading-relaxed sm:text-lg">
+              I&apos;m Yuar Ayul Kurosaki, a brand and visual identity designer. Four years in graphic design, the last two focused on identity,
+              for clients in Kenya, the UK and the US. Opium Visuals is my studio.
+            </p>
+            <div className="order-5 flex flex-col gap-3 sm:flex-row md:mt-auto md:pt-8">
               <Link
                 to="/contact"
                 className="inline-flex items-center justify-center gap-2 border-2 border-ink-black bg-ink-black px-6 py-4 text-sm font-black text-brutalist-pink transition-colors hover:bg-off-white hover:text-ink-black"
@@ -68,6 +77,24 @@ function HomePage() {
               </Link>
             </div>
           </div>
+          <ul className="order-3 grid grid-cols-2 gap-3 self-start sm:gap-4 md:order-none" aria-label="Latest case studies">
+            {heroWork.map((item) => (
+              <li key={item.slug}>
+                <Link to="/work/$slug" params={{ slug: item.slug }} className="group block">
+                  <div className="aspect-[4/5] overflow-hidden border-2 border-ink-black bg-ink-black">
+                    <img
+                      src={item.image}
+                      alt={`${item.name}: ${item.title.toLowerCase()}`}
+                      fetchPriority="high"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="mt-3 text-xs font-black text-ink-black">{item.title}</p>
+                  <p className="mt-1 text-lg font-black leading-none group-hover:underline sm:text-xl">{item.name} →</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* One door per audience. */}
@@ -87,7 +114,7 @@ function HomePage() {
                 <div className="case-card-image mt-5 aspect-[4/3] overflow-hidden border-2 border-ink-black bg-off-white">
                   <img loading="lazy" decoding="async" src={audienceImages[section.key]} alt="" className="h-full w-full object-cover" />
                 </div>
-                <p className="mt-5 text-sm font-bold leading-snug">{section.description}</p>
+                <p className="mt-5 text-sm font-bold normal-case leading-snug">{section.description}</p>
                 <span className="mt-5 text-sm font-black underline underline-offset-4">SEE THE WORK →</span>
               </Link>
             ))}
@@ -99,7 +126,7 @@ function HomePage() {
             <h2 id="featured-title" className="text-4xl font-black sm:text-6xl">CASE STUDIES</h2>
             <span className="text-sm font-black">0{featuredProjects.length}</span>
           </div>
-          <div className="grid md:grid-cols-2">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((item) => (
               <CaseCard key={item.id} item={item} />
             ))}
@@ -107,14 +134,34 @@ function HomePage() {
           </div>
         </section>
 
-        <Ticker text="EVENT VISUALS DIRECTION • ALBUM VISUALS DIRECTION • BRAND IDENTITY DIRECTION" label="Creative disciplines" />
-
-        <section id="work" className="flex scroll-mt-24 flex-col" aria-label="All work">
-          <h2 className="border-b-2 border-ink-black px-4 py-6 text-4xl font-black sm:px-8 sm:text-6xl md:px-12 md:py-10">ALL WORK</h2>
+        <section id="work" className="flex scroll-mt-24 flex-col" aria-labelledby="more-work-title">
+          <div className="flex items-end justify-between border-b-2 border-ink-black px-4 py-6 sm:px-8 md:px-12 md:py-10">
+            <h2 id="more-work-title" className="text-4xl font-black sm:text-6xl">MORE WORK</h2>
+            <span className="text-sm font-black">POSTERS &amp; COVERS</span>
+          </div>
           <SectionNav />
-          {projects.map((item) => (
-            <Project key={item.id} item={item} />
-          ))}
+          <ul className="grid grid-cols-2 gap-3 border-b-2 border-ink-black p-4 sm:gap-4 sm:p-8 md:grid-cols-3 md:p-12 lg:grid-cols-4">
+            {moreWork.map((item) => (
+              <li key={item.id}>
+                <figure>
+                  <div className="aspect-[4/5] overflow-hidden border-2 border-ink-black bg-off-white">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={item.image}
+                      alt={`${item.name}: ${item.title.toLowerCase()}${item.client ? ` for ${item.client}` : ""}`}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-3">
+                    <p className="text-xs font-black text-ink-black">{item.title}</p>
+                    <p className="mt-1 text-base font-black leading-tight sm:text-lg">{item.name}</p>
+                    <p className="mt-1 text-xs font-bold opacity-80">{[item.client, item.year].filter(Boolean).join(" / ")}</p>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </section>
         <Ticker text="AVAILABLE FOR PROJECTS • OPEN TO REMOTE ROLES • NAIROBI TO EVERYWHERE" label="Availability" />
       </main>

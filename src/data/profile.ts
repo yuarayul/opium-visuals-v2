@@ -36,7 +36,7 @@ export const quickFacts: [label: string, value: string][] = [
   ["BASED IN", `${profile.location} — ${profile.timezone}`],
   ["EXPERIENCE", "4 YEARS IN GRAPHIC DESIGN, THE LAST 2 FOCUSED ON BRAND IDENTITY"],
   ["STUDIO", "FOUNDER OF OPIUM VISUALS, A THREE-DESIGNER STUDIO"],
-  ["CLIENTS", "MUSIC NIGHTS, EVENTS, ARTISTS AND BRANDS IN KENYA AND THE UK"],
+  ["CLIENTS", "MUSIC NIGHTS, EVENTS, ARTISTS AND BRANDS IN KENYA, THE UK AND THE US"],
   ["WORKING STYLE", "REMOTE-FIRST. EAT OVERLAPS A FULL EUROPEAN WORKING DAY AND US EAST COAST MORNINGS"],
 ];
 
@@ -81,7 +81,7 @@ export const experience: { period: string; title: string; place: string; descrip
     title: "FOUNDER & DESIGN HEAD",
     place: "OPIUM VISUALS, NAIROBI",
     description:
-      "Brand, event and album identities for clients in Kenya and the UK, delivered with a team of three designers working across graphic and motion.",
+      "Brand, event and album identities for clients in Kenya, the UK and the US, delivered with a team of three designers working across graphic and motion.",
   },
   {
     period: "2025 — PRESENT",
