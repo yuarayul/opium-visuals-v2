@@ -23,6 +23,8 @@ export const profile = {
   linkedin: "[ADD LINKEDIN URL]",
   /** Put your CV in /public (e.g. /public/yuar-ayul-cv.pdf) and set this to "/yuar-ayul-cv.pdf" */
   cvUrl: "[ADD CV PDF]",
+  /** Landscape PDF portfolio for job applications (built with scripts/assets/portfolio_pdf.py). */
+  portfolioPdf: "/opiumvisuals-portfolio.pdf",
   /** Shown in the header strip and on the resume page. */
   availability: "OPEN TO MID–SENIOR REMOTE ROLES • TAKING PROJECTS FOR 2027",
   /** Year Opium Visuals started, e.g. "2023". */

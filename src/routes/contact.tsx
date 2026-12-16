@@ -84,6 +84,9 @@ function ContactPage() {
                 <Link to="/resume" className="contact-link mt-3 inline-block">
                   SEE MY RESUME →
                 </Link>
+                <a href={profile.portfolioPdf} download className="contact-link mt-2 block">
+                  DOWNLOAD THE PORTFOLIO PDF ↓
+                </a>
               </div>
             </div>
           </aside>

@@ -77,8 +77,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:site_name", content: "0piumvisuals" },
-      { property: "og:image", content: "https://opiumvisuals.site/brandidentity1.webp" },
-      { name: "twitter:image", content: "https://opiumvisuals.site/brandidentity1.webp" },
+      { property: "og:image", content: "https://opiumvisuals.site/og/home.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:image", content: "https://opiumvisuals.site/og/home.jpg" },
       { name: "theme-color", content: "#ff007f" },
     ],
     links: [

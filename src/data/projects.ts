@@ -18,6 +18,8 @@ export type CaseStudy = {
   outcome: string;
   /** Extra images shown on the case study page, after the cover image. */
   gallery: string[];
+  /** Mockups of the work in use (made with scripts/assets/mockups.py). Shown under an "In use" heading. */
+  mockups?: { src: string; alt: string }[];
 };
 
 export type ProjectItem = {
@@ -60,6 +62,10 @@ export const projects: ProjectItem[] = [
       approach: "[ADD YOUR APPROACH: WHERE THE MARK CAME FROM, AND WHY THIS TYPE, COLOUR AND IMAGERY]",
       outcome: "[ADD THE OUTCOME: E.G. HOW THE IDENTITY WAS USED ACROSS EDITIONS, OR A RESULT YOU CAN SHARE]",
       gallery: ["/ov2.webp"],
+      mockups: [
+        { src: "/mockups/kaaskazini-wall.webp", alt: "Mockup: the two Kaaskazini headline posters pasted on a wall" },
+        { src: "/mockups/kaaskazini-phone.webp", alt: "Mockup: the DJ Guta artist poster on a phone screen" },
+      ],
     },
   },
   {
@@ -81,6 +87,10 @@ export const projects: ProjectItem[] = [
       approach: "[ADD YOUR APPROACH: HOW THE LOGO, POSTER AND ARTIST SERIES WORK AS ONE SYSTEM]",
       outcome: "[ADD THE OUTCOME: E.G. TURNOUT, TICKET SALES OR HOW THE ROLLOUT PERFORMED ON SOCIAL]",
       gallery: [],
+      mockups: [
+        { src: "/mockups/nuru-wheatpaste.webp", alt: "Mockup: the Nuru main poster and seven artist posters pasted along a wall" },
+        { src: "/mockups/nuru-phone.webp", alt: "Mockup: the Nuru: Soul-Tie main poster on a phone screen" },
+      ],
     },
   },
   {
@@ -102,6 +112,7 @@ export const projects: ProjectItem[] = [
       approach: "[ADD YOUR APPROACH: THE IMAGE TREATMENT, TEXTURE AND HOW THE COVER CARRIES ONTO VINYL]",
       outcome: "[ADD THE OUTCOME: E.G. RELEASE DATE, WHERE IT WAS RELEASED, OR THE ARTIST'S RESPONSE]",
       gallery: [],
+      mockups: [{ src: "/mockups/chrch-sleeve.webp", alt: "Mockup: the Chrch cover as a record sleeve with the vinyl sliding out" }],
     },
   },
   {
@@ -123,6 +134,7 @@ export const projects: ProjectItem[] = [
       approach: "[ADD YOUR APPROACH: WHY THE WARPED TYPE AND HOW THE SYSTEM CARRIES FROM POSTER TO WRISTBAND]",
       outcome: "[ADD THE OUTCOME: E.G. TURNOUT OR HOW THE ORGANISERS USED THE ASSETS]",
       gallery: [],
+      mockups: [{ src: "/mockups/fusion-dance-wall.webp", alt: "Mockup: the Fusion Dance key, headliner and date posters pasted on a wall" }],
     },
   },
   {

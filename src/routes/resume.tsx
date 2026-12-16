@@ -22,6 +22,8 @@ export const Route = createFileRoute("/resume")({
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://opiumvisuals.site/og/resume.jpg" },
+      { name: "twitter:image", content: "https://opiumvisuals.site/og/resume.jpg" },
     ],
   }),
   component: ResumePage,
@@ -62,6 +64,9 @@ function ResumePage() {
           </p>
           <div className="mt-10 flex flex-col flex-wrap gap-3 sm:flex-row">
             <MaybeLink href={profile.cvUrl} label="DOWNLOAD CV" className={solidButton} download />
+            <a href={profile.portfolioPdf} className={outlineButton} download>
+              PORTFOLIO PDF <Download className="size-4" aria-hidden="true" />
+            </a>
             <a href={`mailto:${profile.email}?subject=Design%20role`} className={outlineButton}>
               EMAIL ME <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>

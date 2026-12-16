@@ -26,6 +26,14 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
+        ...(project?.caseStudy
+          ? [
+              { property: "og:image", content: `https://opiumvisuals.site/og/${project.slug}.jpg` },
+              { property: "og:image:width", content: "1200" },
+              { property: "og:image:height", content: "630" },
+              { name: "twitter:image", content: `https://opiumvisuals.site/og/${project.slug}.jpg` },
+            ]
+          : []),
       ],
     };
   },
@@ -111,6 +119,22 @@ function CaseStudyPage() {
             {study.gallery.map((src) => (
               <img key={src} loading="lazy" decoding="async" src={src} alt={`${project.name}: supporting artwork`} className="h-auto w-full border-2 border-ink-black" />
             ))}
+          </section>
+        )}
+
+        {study.mockups && study.mockups.length > 0 && (
+          <section className="border-b-2 border-ink-black bg-ink-black p-4 text-off-white sm:p-8 md:p-12" aria-labelledby="in-use-title">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
+              <h2 id="in-use-title" className="text-3xl font-black text-brutalist-pink sm:text-5xl">
+                IN USE
+              </h2>
+              <p className="text-xs font-black opacity-70">MOCKUPS</p>
+            </div>
+            <div className={`grid gap-4 ${study.mockups.length > 1 ? "md:grid-cols-[1.6fr_1fr]" : ""}`}>
+              {study.mockups.map((mock) => (
+                <img key={mock.src} loading="lazy" decoding="async" src={mock.src} alt={mock.alt} className="h-auto w-full" />
+              ))}
+            </div>
           </section>
         )}
 
