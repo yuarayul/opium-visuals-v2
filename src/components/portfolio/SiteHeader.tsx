@@ -24,7 +24,15 @@ export function SiteHeader() {
       aria-label="Primary navigation"
       className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b-2 border-ink-black bg-brutalist-pink px-4 py-4 sm:px-6 sm:py-5"
     >
-      <Link to="/" className="shrink-0 text-lg font-black text-off-white sm:text-2xl">
+      <Link to="/" className="flex shrink-0 items-center gap-2 text-lg font-black text-off-white sm:gap-3 sm:text-2xl">
+        <img
+          src="/brand/opiumvisuals-logo.webp"
+          alt=""
+          aria-hidden="true"
+          width={360}
+          height={126}
+          className="h-6 w-auto sm:h-8"
+        />
         OPIUM VISUALS®
       </Link>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-off-white sm:gap-x-8">

@@ -9,3 +9,13 @@ These scripts build images and the PDF from the artwork in `public/`. Run them f
 
 The PDF copies its text from `src/data/`. If you change a case study there, also update `CASES` in `portfolio_pdf.py` and run it again.
 Once the brief, approach and outcome are filled in, they can be added to the PDF the same way.
+
+## CV
+
+`python3 scripts/assets/cv.py` builds `public/yuar-ayul-cv.pdf`, the one-page CV behind the resume page's
+Download CV button. Its text lives at the top of the script. It draws the page as an SVG with real text, converts
+it with LibreOffice (`soffice`) so the Inter fonts are embedded and the text stays selectable, then adds the
+clickable links with `pypdf`.
+
+The studio logo's source file is `scripts/assets/src/opiumvisuals-logo.png`; the header uses the smaller
+`public/brand/opiumvisuals-logo.webp`.

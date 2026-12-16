@@ -21,15 +21,15 @@ export const profile = {
   instagram: "https://www.instagram.com/opiumvisuals",
   /** Full LinkedIn profile URL, e.g. https://www.linkedin.com/in/your-name */
   linkedin: "[ADD LINKEDIN URL]",
-  /** Put your CV in /public (e.g. /public/yuar-ayul-cv.pdf) and set this to "/yuar-ayul-cv.pdf" */
-  cvUrl: "[ADD CV PDF]",
+  /** One-page CV in /public, built with scripts/assets/cv.py. */
+  cvUrl: "/yuar-ayul-cv.pdf",
   /** Landscape PDF portfolio for job applications (built with scripts/assets/portfolio_pdf.py). */
   portfolioPdf: "/opiumvisuals-portfolio.pdf",
   /** Shown in the header strip and on the resume page. */
   availability: "OPEN TO MID–SENIOR REMOTE ROLES • TAKING PROJECTS FOR 2027",
   /** Year Opium Visuals started, e.g. "2023". */
-  studioSince: "[ADD YEAR]",
-  tools: ["AFTER EFFECTS", "[ADD YOUR OTHER TOOLS, E.G. ILLUSTRATOR, PHOTOSHOP, FIGMA]"],
+  studioSince: "2024",
+  tools: ["PHOTOSHOP", "ILLUSTRATOR", "AFTER EFFECTS", "AFFINITY", "DAVINCI RESOLVE", "CAPCUT"],
 };
 
 export const quickFacts: [label: string, value: string][] = [
@@ -78,10 +78,22 @@ export const skills = [
 export const experience: { period: string; title: string; place: string; description: string }[] = [
   {
     period: `${profile.studioSince} — PRESENT`,
-    title: "FOUNDER & DESIGNER",
+    title: "FOUNDER & DESIGN HEAD",
     place: "OPIUM VISUALS, NAIROBI",
     description:
       "Brand, event and album identities for clients in Kenya and the UK, delivered with a team of three designers working across graphic and motion.",
+  },
+  {
+    period: "2025 — PRESENT",
+    title: "DESIGN HEAD",
+    place: "OPIUM KENYA, NAIROBI",
+    description: "All the social media promotional assets the online boutique needs day to day.",
+  },
+  {
+    period: "2026",
+    title: "FREELANCE DESIGNER",
+    place: "DELETEALTIER",
+    description: "Part of the graphic and motion design team.",
   },
   {
     period: "BEFORE DESIGN",
