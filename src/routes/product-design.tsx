@@ -19,7 +19,7 @@ export const Route = createFileRoute("/product-design")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/product-design/sanura/sanura-photo-04.webp" },
+      { property: "og:image", content: "/product-design/sanura/main-display.webp" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -67,6 +67,17 @@ function ProjectSection({ project, index }: { project: ProductProject; index: nu
         </h2>
         <p className="mt-6 max-w-3xl text-base font-bold normal-case leading-relaxed sm:text-lg">{project.summary}</p>
       </header>
+
+      <figure className="border-b-2 border-ink-black bg-ink-black px-4 py-8 sm:px-8 md:px-12 md:py-12">
+        <img
+          src={project.cover.src}
+          alt={project.cover.alt}
+          width={1600}
+          height={2000}
+          decoding="async"
+          className="mx-auto aspect-[4/5] w-full max-w-2xl object-cover"
+        />
+      </figure>
 
       <dl className="grid grid-cols-2 border-b-2 border-ink-black md:grid-cols-5">
         {facts.map(([label, value]) => (

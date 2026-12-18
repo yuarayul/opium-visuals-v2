@@ -147,11 +147,11 @@ function HomePage() {
               </Link>
             </div>
             <Link to="/product-design" className="group grid grid-cols-3 gap-0.5 bg-ink-black md:grid-cols-5">
-              {[productProjects[0].artwork[0], productProjects[0].photos[4], productProjects[0].photos[3]]
+              {[productProjects[0].cover, productProjects[0].photos[4], productProjects[0].photos[3]]
                 .filter(Boolean)
                 .map((image) => (
                   <div key={image.src} className="bg-brutalist-pink p-3">
-                    <div className="aspect-[2/3] overflow-hidden border-2 border-ink-black bg-off-white">
+                    <div className="aspect-[4/5] overflow-hidden border-2 border-ink-black bg-off-white">
                       <img
                         loading="lazy"
                         decoding="async"

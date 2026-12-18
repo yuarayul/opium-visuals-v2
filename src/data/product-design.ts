@@ -28,6 +28,8 @@ export type ProductProject = {
   scope: string;
   format: string;
   summary: string;
+  /** The main display image: the tube with its flat front and back artwork and colours. 4:5, 1600 x 2000. */
+  cover: ProductImage;
   /** Photos of the finished product out in the world. 2:3 portrait, 800 x 1200. */
   photos: ProductImage[];
   /** Flat digital artwork. */
@@ -51,6 +53,10 @@ export const productProjects: ProductProject[] = [
     format: "ALUMINIUM SQUEEZE TUBE",
     summary:
       "The visual identity and packaging layout for Sanura Beauty's nourishing hand cream, printed straight onto an aluminium tube. A tall, swelling wordmark runs the length of the tube, with a moon-face emblem up top and the Chocolat / Gourmand scent line underneath. I prepared the print-ready front and back artwork and took it all the way to production.",
+    cover: {
+      src: "/product-design/sanura/main-display.webp",
+      alt: "The Sanura nourishing hand cream tube beside its flat front and back print artwork and its colour swatches, on black",
+    },
     photos: [
       {
         src: "/product-design/sanura/sanura-photo-01.webp",
