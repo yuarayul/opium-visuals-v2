@@ -38,6 +38,7 @@ export function SiteHeader() {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-off-white sm:gap-x-8">
         <Link to="/" hash="work" className={navClass}>WORK</Link>
         <Link to="/logos" className={navClass} activeProps={{ className: activeClass }}>LOGOS</Link>
+        <Link to="/product-design" className={navClass} activeProps={{ className: activeClass }}>PRODUCT</Link>
         <Link to="/services" className={navClass} activeProps={{ className: activeClass }}>SERVICES</Link>
         <Link to="/resume" className={navClass} activeProps={{ className: activeClass }}>RESUME</Link>
         <Link to="/about" className={navClass} activeProps={{ className: activeClass }}>ABOUT</Link>

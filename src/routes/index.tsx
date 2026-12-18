@@ -9,6 +9,7 @@ import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { Ticker } from "@/components/portfolio/Ticker";
 import { profile } from "@/data/profile";
 import { logos } from "@/data/logos";
+import { productProjects } from "@/data/product-design";
 import { featuredProjects, projects } from "@/data/projects";
 import { sections, type SectionKey } from "@/data/sections";
 
@@ -133,6 +134,42 @@ function HomePage() {
             ))}
           </ul>
         </section>
+
+        {/* Product design: the Sanura tube, from digital artwork to the finished product. */}
+        {productProjects[0] && (
+          <section aria-labelledby="home-product-title" className="border-b-2 border-ink-black">
+            <div className="flex items-end justify-between gap-4 border-b-2 border-ink-black px-4 py-5 sm:px-8 md:px-12">
+              <h2 id="home-product-title" className="text-sm font-black text-ink-black">
+                PRODUCT DESIGN — {productProjects[0].brand} {productProjects[0].product}
+              </h2>
+              <Link to="/product-design" className="shrink-0 text-sm font-black underline underline-offset-4 transition-colors hover:text-ink-black">
+                SEE PRODUCT DESIGN →
+              </Link>
+            </div>
+            <Link to="/product-design" className="group grid grid-cols-3 gap-0.5 bg-ink-black md:grid-cols-5">
+              {[productProjects[0].artwork[0], productProjects[0].photos[4], productProjects[0].photos[3]]
+                .filter(Boolean)
+                .map((image) => (
+                  <div key={image.src} className="bg-brutalist-pink p-3">
+                    <div className="aspect-[2/3] overflow-hidden border-2 border-ink-black bg-off-white">
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src={image.src}
+                        alt={image.alt}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                  </div>
+                ))}
+              <div className="hidden flex-col justify-end gap-4 bg-ink-black p-6 text-off-white md:col-span-2 md:flex lg:p-10">
+                <p className="text-xs font-black text-brutalist-pink">FROM SCREEN TO SHELF</p>
+                <p className="text-3xl font-black leading-[0.9] lg:text-4xl">PACKAGING ARTWORK, TAKEN ALL THE WAY TO PRODUCTION.</p>
+                <span className="text-sm font-black underline underline-offset-4 group-hover:text-brutalist-pink">SEE THE TUBE →</span>
+              </div>
+            </Link>
+          </section>
+        )}
 
         {/* One door per audience. */}
         <section aria-labelledby="paths-title">
