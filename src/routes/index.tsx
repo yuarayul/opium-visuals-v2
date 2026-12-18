@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { Ticker } from "@/components/portfolio/Ticker";
 import { profile } from "@/data/profile";
 import { logos } from "@/data/logos";
-import { productProjects } from "@/data/product-design";
+import { productProjects, type ProductImage } from "@/data/product-design";
 import { featuredProjects, projects } from "@/data/projects";
 import { sections, type SectionKey } from "@/data/sections";
 
@@ -148,7 +148,7 @@ function HomePage() {
             </div>
             <Link to="/product-design" className="group grid grid-cols-3 gap-0.5 bg-ink-black md:grid-cols-5">
               {[productProjects[0].cover, productProjects[0].photos[4], productProjects[0].photos[3]]
-                .filter(Boolean)
+                .filter((image): image is ProductImage => Boolean(image))
                 .map((image) => (
                   <div key={image.src} className="bg-brutalist-pink p-3">
                     <div className="aspect-[4/5] overflow-hidden border-2 border-ink-black bg-off-white">
