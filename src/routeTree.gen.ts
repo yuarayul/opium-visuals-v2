@@ -15,6 +15,7 @@ import { Route as AlbumIdentitiesRouteImport } from './routes/album-identities'
 import { Route as BrandIdentitiesRouteImport } from './routes/brand-identities'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventIdentitiesRouteImport } from './routes/event-identities'
+import { Route as LogosRouteImport } from './routes/logos'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
@@ -49,6 +50,11 @@ const EventIdentitiesRoute = EventIdentitiesRouteImport.update({
   path: '/event-identities',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LogosRoute = LogosRouteImport.update({
+  id: '/logos',
+  path: '/logos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResumeRoute = ResumeRouteImport.update({
   id: '/resume',
   path: '/resume',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/brand-identities': typeof BrandIdentitiesRoute
   '/contact': typeof ContactRoute
   '/event-identities': typeof EventIdentitiesRoute
+  '/logos': typeof LogosRoute
   '/resume': typeof ResumeRoute
   '/services': typeof ServicesRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/brand-identities': typeof BrandIdentitiesRoute
   '/contact': typeof ContactRoute
   '/event-identities': typeof EventIdentitiesRoute
+  '/logos': typeof LogosRoute
   '/resume': typeof ResumeRoute
   '/services': typeof ServicesRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/brand-identities': typeof BrandIdentitiesRoute
   '/contact': typeof ContactRoute
   '/event-identities': typeof EventIdentitiesRoute
+  '/logos': typeof LogosRoute
   '/resume': typeof ResumeRoute
   '/services': typeof ServicesRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/brand-identities'
     | '/contact'
     | '/event-identities'
+    | '/logos'
     | '/resume'
     | '/services'
     | '/work/$slug'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/brand-identities'
     | '/contact'
     | '/event-identities'
+    | '/logos'
     | '/resume'
     | '/services'
     | '/work/$slug'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/brand-identities'
     | '/contact'
     | '/event-identities'
+    | '/logos'
     | '/resume'
     | '/services'
     | '/work/$slug'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   BrandIdentitiesRoute: typeof BrandIdentitiesRoute
   ContactRoute: typeof ContactRoute
   EventIdentitiesRoute: typeof EventIdentitiesRoute
+  LogosRoute: typeof LogosRoute
   ResumeRoute: typeof ResumeRoute
   ServicesRoute: typeof ServicesRoute
   WorkSlugRoute: typeof WorkSlugRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventIdentitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/logos': {
+      id: '/logos'
+      path: '/logos'
+      fullPath: '/logos'
+      preLoaderRoute: typeof LogosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resume': {
       id: '/resume'
       path: '/resume'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrandIdentitiesRoute: BrandIdentitiesRoute,
   ContactRoute: ContactRoute,
   EventIdentitiesRoute: EventIdentitiesRoute,
+  LogosRoute: LogosRoute,
   ResumeRoute: ResumeRoute,
   ServicesRoute: ServicesRoute,
   WorkSlugRoute: WorkSlugRoute,
