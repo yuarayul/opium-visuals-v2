@@ -85,6 +85,11 @@ export const productProjects: ProductProject[] = [
     ],
     artwork: [
       {
+        src: "/product-design/sanura/dieline.webp",
+        alt: "The tube's flat dieline, 88 mm wide and 140 mm tall, with 125 mm of printable body under three 5 mm crimp bands",
+        caption: "DIELINE • 88 × 140 MM FLAT",
+      },
+      {
         src: "/product-design/sanura/artwork-front.webp",
         alt: "Sanura tube front artwork: moon-face emblem, NOURISHING HAND CREAM, the tall Sanura wordmark, Chocolat / Gourmand, 40 ML",
         caption: "FRONT • PRINT ARTWORK, 40 ML",
@@ -95,14 +100,12 @@ export const productProjects: ProductProject[] = [
         caption: "BACK • PRINT ARTWORK, 40 ML",
       },
     ],
-    fileSlots: [
-      {
-        title: "[MORE DIGITAL FILES]",
-        note: "[Space for more of the digital files, such as the final production artwork or a 3D render of the tube.]",
-      },
-    ],
-    brief: "[Brief: what Sanura Beauty asked for.]",
-    approach: "[Approach: how the wordmark, emblem and layout came together.]",
-    outcome: "[Outcome: how the tube turned out in production and how it's been received.]",
+    fileSlots: [],
+    brief:
+      "Sanura Beauty came to me with a nourishing hand cream, a few reference tubes and no logo yet. The client didn't want a clinical look and wanted the lettering itself to pop. The brand would stay with simple, everyday products, with a deodorant and a sunscreen planned for later, so the job grew from a tube into a brand direction and logo as well.",
+    approach:
+      "I started with the brand direction: a tall, swelling wordmark that carries the personality on its own, a small moon-face emblem, and a calm palette of slate blue and warm cream in place of clinical white. The client drafted the label copy by hand, from the product name and scent down to directions and ingredients, and I set it into a front and back layout. Everything was built on the tube's dieline: 88 mm across when flat, 140 mm tall, with 125 mm of printable body under the crimp at the top.",
+    outcome:
+      "The front and back artwork went to print as press-ready files for a 40 ml aluminium tube, and the finished tube is now in customers' hands. The same look also appears on a 100 ml body lotion, and the identity is ready to stretch to the deodorant and sunscreen still to come.",
   },
 ];
