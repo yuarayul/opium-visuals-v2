@@ -8,6 +8,7 @@ import { SectionNav } from "@/components/portfolio/SectionNav";
 import { SiteFooter } from "@/components/portfolio/SiteFooter";
 import { Ticker } from "@/components/portfolio/Ticker";
 import { profile } from "@/data/profile";
+import { logos } from "@/data/logos";
 import { featuredProjects, projects } from "@/data/projects";
 import { sections, type SectionKey } from "@/data/sections";
 
@@ -91,6 +92,42 @@ function HomePage() {
                   </div>
                   <p className="mt-3 text-xs font-black text-ink-black">{item.title}</p>
                   <p className="mt-1 text-lg font-black leading-none group-hover:underline sm:text-xl">{item.name} →</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Logos straight under the hero, so clients see the marks as soon as the site opens. */}
+        <section aria-labelledby="home-logos-title" className="border-b-2 border-ink-black">
+          <div className="flex items-end justify-between gap-4 border-b-2 border-ink-black px-4 py-5 sm:px-8 md:px-12">
+            <h2 id="home-logos-title" className="text-sm font-black text-ink-black">
+              LOGOS — MARKS I&apos;VE DRAWN
+            </h2>
+            <Link to="/logos" className="shrink-0 text-sm font-black underline underline-offset-4 transition-colors hover:text-ink-black">
+              SEE ALL LOGOS →
+            </Link>
+          </div>
+          <ul
+            className="flex snap-x snap-mandatory gap-0.5 overflow-x-auto bg-ink-black md:grid md:grid-cols-7 md:overflow-visible"
+            aria-label="Logos"
+          >
+            {logos.map((logo) => (
+              <li key={logo.image} className="w-40 shrink-0 snap-start bg-brutalist-pink p-3 sm:w-48 md:w-auto">
+                <Link to="/logos" className="group block">
+                  <div className="aspect-square overflow-hidden border-2 border-ink-black bg-ink-black">
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={logo.image}
+                      alt={logo.alt}
+                      width={1200}
+                      height={1500}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="mt-2 text-[0.65rem] font-black text-ink-black">{logo.kind}</p>
+                  <p className="mt-0.5 text-sm font-black leading-tight group-hover:underline">{logo.brand}</p>
                 </Link>
               </li>
             ))}
